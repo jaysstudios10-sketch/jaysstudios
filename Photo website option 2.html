@@ -1,0 +1,197 @@
+padding: 60px 20px;
+background: #ffffff;
+color: #111;
+}
+
+/* HERO LOGO & PORTFOLIO PREVIEW */
+.hero img.logo {
+height: 120px;
+margin-bottom: 20px;
+}
+
+.hero-portfolio {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 10px;
+margin-top: 30px;
+}
+
+.hero-portfolio img {
+width: 120px;
+border-radius: 10px;
+<body id="top">
+
+<header>
+<img src="logo.png" alt="JayStudios Logo">
+<nav>
+<a href="#pricing">Pricing</a>
+<a href="#packages">Packages</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+<img src="logo.png" alt="JayStudios Logo" class="logo">
+<h1>JayStudios</h1>
+<p style="font-size:1.2em;">Capturing real moment energy</p>
+
+<!-- Portfolio Preview -->
+<div class="hero-portfolio">
+<img src="photo1.jpg" alt="Portfolio 1">
+<img src="photo2.jpg" alt="Portfolio 2">
+<img src="photo3.jpg" alt="Portfolio 3">
+<img src="photo4.jpg" alt="Portfolio 4">
+<img src="photo5.jpg" alt="Portfolio 5">
+</div>
+</section>
+
+<!-- PRICING SECTION -->
+<section id="pricing" class="section">
+<h2>Photo Packages</h2>
+<div class="pricing">
+<div class="card" data-package="10 Photos - $25">10 Photos - $25</div>
+<div class="card" data-package="20 Photos - $35">20 Photos - $35</div>
+<div class="card" data-package="30 Photos - $45">30 Photos - $45</div>
+<div class="card" data-package="40 Photos - $55">40 Photos - $55</div>
+</div>
+</section>
+
+<!-- EVENT & TEAM PACKAGES -->
+<section id="packages" class="section">
+<h2>Event & Team Packages</h2>
+<div class="packages">
+<div class="card" data-package="Event Package - $150/hr">Event Package - $150/hr</div>
+<div class="card" data-package="Team Package - $150/hr + $20 travel">Team Package - $150/hr + $20 travel</div>
+</div>
+</section>
+
+<!-- PORTFOLIO SECTION -->
+<section id="portfolio" class="section">
+<h2>Portfolio</h2>
+<div class="portfolio">
+<div class="portfolio-item"><img src="photo1.jpg" alt="Photo 1"></div>
+<div class="portfolio-item"><img src="photo2.jpg" alt="Photo 2"></div>
+<div class="portfolio-item"><img src="photo3.jpg" alt="Photo 3"></div>
+<div class="portfolio-item"><img src="photo4.jpg" alt="Photo 4"></div>
+<div class="portfolio-item"><img src="photo5.jpg" alt="Photo 5"></div>
+</div>
+<button onclick="window.open('https://jaysstudios63.mypixieset.com/', '_blank')">View Full Portfolio</button>
+</section>
+
+<!-- ABOUT ME -->
+<section id="about" class="section">
+<h2>About Me</h2>
+<p>Hi, I am a photographer in the Inland Empire focused on capturing real moment energy and meeting new people.</p>
+</section>
+
+<!-- CONTACT & BOOKING -->
+<section id="contact" class="section">
+<h2>Booking & Contact</h2>
+<p style="font-size:1.5em; font-weight:bold;">
+Follow me on Instagram:
+<a href="https://instagram.com/jaysstudios_" target="_blank">@jaysstudios_</a>
+</p>
+
+<form id="contactForm">
+<p><strong>Selected Package: <span id="selectedPackage">None</span></strong></p>
+<input type="text" id="name" placeholder="Your Name" required><br>
+<input type="email" id="email" placeholder="Your Email" required><br>
+<input type="text" id="phone" placeholder="Your Phone" required><br>
+
+<div id="calendar">
+<label for="date">Select Date:</label>
+<select id="date" required></select><br>
+<label for="time">Select Time:</label>
+<select id="time" required></select>
+</div>
+
+<textarea id="message" placeholder="Message / Additional Details"></textarea><br>
+<button type="submit">Send Message</button>
+</form>
+
+<p id="status"></p>
+
+<div class="contact-info">
+<p>Email: <a href="mailto:jaysstudios10@gmail.com">jaysstudios10@gmail.com</a></p>
+<p>Phone: <a href="tel:9093320337">(909) 332-0337</a></p>
+<p>Instagram: <a href="https://instagram.com/jaysstudios_" target="_blank">@jaysstudios_</a></p>
+<p>Payment: <em>Cash App (update later)</em></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 JayStudios</p>
+<p>
+<a href="mailto:jaysstudios10@gmail.com">Email</a> |
+<a href="tel:9093320337">Call</a> |
+<a href="https://instagram.com/jaysstudios_" target="_blank">Instagram</a>
+</p>
+</footer>
+
+<script>
+// SELECT PACKAGE CLICK
+const packageCards = document.querySelectorAll(".card");
+const selectedPackageText = document.getElementById("selectedPackage");
+packageCards.forEach(card => {
+card.addEventListener("click", () => {
+packageCards.forEach(c => c.classList.remove("selected-package"));
+card.classList.add("selected-package");
+selectedPackageText.innerText = card.getAttribute("data-package");
+});
+});
+
+// AVAILABILITY CALENDAR (manual)
+const availableDates = ["2026-04-01","2026-04-02","2026-04-05","2026-04-06"];
+const availableTimes = ["10:00 AM","12:00 PM","2:00 PM","4:00 PM"];
+const dateSelect = document.getElementById("date");
+const timeSelect = document.getElementById("time");
+
+availableDates.forEach(d => {
+const opt = document.createElement("option");
+opt.value = d;
+opt.innerText = d;
+dateSelect.appendChild(opt);
+});
+
+availableTimes.forEach(t => {
+const opt = document.createElement("option");
+opt.value = t;
+opt.innerText = t;
+timeSelect.appendChild(opt);
+});
+
+// FORM SUBMISSION
+document.getElementById("contactForm").addEventListener("submit", function(e){
+e.preventDefault();
+const name = document.getElementById("name").value;
+const email = document.getElementById("email").value;
+const phone = document.getElementById("phone").value;
+const message = document.getElementById("message").value;
+const packageSelected = selectedPackageText.innerText;
+const date = dateSelect.value;
+const time = timeSelect.value;
+
+if(packageSelected === "None"){
+alert("Please select a package before submitting!");
+return;
+}
+
+const fullMessage = `Package: ${packageSelected}%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0ADate: ${date}%0ATime: ${time}%0AMessage: ${message}`;
+
+// Send to email and phone (SMS)
+window.location.href = `mailto:jaysstudios10@gmail.com?subject=New Booking Inquiry&body=${fullMessage}`;
+window.open(`sms:9093320337?body=${fullMessage}`);
+
+document.getElementById("status").innerText = "Opening your email & messages to send!";
+
+// Redirect back to top/homepage after 3 seconds
+setTimeout(()=>{window.location.href="#top";}, 3000);
+});
+</script>
+
+</body>
+</html>
